@@ -1,0 +1,1093 @@
+/*
+Theme Name: NeelixberliN
+Author: NeelixberliN
+Version: 4.1.0 - FINAL CLEAN
+*/
+
+/*--------------------------------------------------------------
+>>> INHALTSVERZEICHNIS:
+----------------------------------------------------------------
+1.0 Globale Stile & Hintergrund
+2.0 Layout & Struktur
+3.0 Header & Navigation
+4.0 Content, Links & Tags (GLASSMORPHISM)
+5.0 Kategorieseiten & Archive
+6.0 Social Media Buttons
+7.0 Footer
+8.0 Mobile Layout Fixes--------------------------------------------------------------*/
+
+/*--------------------------------------------------------------
+1.0 Globale Stile & Hintergrund
+--------------------------------------------------------------*/
+:root {
+    --color-text: #2d3748;
+    --color-primary: #4facfe;
+    --color-secondary: #ff6b6b;
+    --color-accent: #00f2fe;
+    --font-main: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --site-width: 1200px;
+    --radius: 16px;
+    --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+}
+
+html { 
+    box-sizing: border-box; 
+    scroll-behavior: smooth; 
+}
+
+*, *::before, *::after { 
+    box-sizing: inherit; 
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-main);
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--color-text);
+    background-color: #f7fafc;
+    -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: -1;
+    background: linear-gradient(135deg, #4facfe, #00f2fe, #ff6b6b, #feca57, #48dbfb);
+    background-size: 400% 400%;
+    animation: gradientShift 20s ease infinite;
+}
+
+@keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+/*--------------------------------------------------------------
+2.0 Layout & Struktur
+--------------------------------------------------------------*/
+.container, .header-container {
+    max-width: var(--site-width);
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+#page { 
+    display: flex; 
+    flex-direction: column; 
+    min-height: 100vh; 
+}
+
+#content { 
+    flex-grow: 1; 
+    padding: 40px 0; 
+}
+
+.site-main {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: var(--radius);
+    padding: 30px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    max-width: var(--site-width);
+    margin: 0 auto;
+}
+
+/*--------------------------------------------------------------
+3.0 Header & Navigation
+--------------------------------------------------------------*/
+.site-header {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.site-branding { 
+    display: flex; 
+    align-items: center; 
+    gap: 15px; 
+}
+
+.site-title a { 
+    color: var(--color-text); 
+    font-weight: 800; 
+    font-size: 24px; 
+    text-decoration: none; 
+}
+
+/* === DESKTOP NAVIGATION === */
+.main-navigation {
+    display: block;
+    position: relative;
+}
+
+.main-navigation .main-menu {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 10px;
+}
+
+.main-navigation a {
+    display: block;
+    padding: 12px 20px;
+    color: var(--color-text);
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.main-navigation a:hover,
+.main-navigation .current-menu-item > a {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Desktop Menu Counter verstecken */
+#primary-menu::after,
+.main-navigation #primary-menu::after {
+    display: none !important;
+    content: none !important;
+}
+
+/*--------------------------------------------------------------
+4.0 Content, Links & Tags - GLASSMORPHISM
+--------------------------------------------------------------*/
+.entry-title { 
+    font-size: clamp(24px, 5vw, 40px); 
+}
+
+/* === GLASSMORPHISM TAGS - ALLE VARIANTEN === */
+.tag,
+.tags,
+.post-tag,
+.entry-tag,
+.category,
+.category-link,
+.tag-link,
+.post-categories a,
+.post-tags a,
+.wp-block-tag-cloud a,
+.tagcloud a,
+.widget_tag_cloud a,
+.tag-cloud-link,
+.tag-list a,
+a[rel="tag"],
+.entry-content p > a:not([class]) {
+    background: linear-gradient(135deg, 
+        rgba(59, 130, 246, 0.2) 0%, 
+        rgba(147, 51, 234, 0.15) 100%) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    border-radius: 20px !important;
+    padding: 6px 12px !important;
+    color: #1e3a8a !important;
+    text-decoration: none !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    display: inline-block !important;
+    margin: 3px !important;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.1) !important;
+}
+
+/* Hover-Effekte für alle Tags */
+.tag:hover,
+.tags:hover,
+.post-tag:hover,
+.entry-tag:hover,
+.category:hover,
+.category-link:hover,
+.tag-link:hover,
+.post-categories a:hover,
+.post-tags a:hover,
+.wp-block-tag-cloud a:hover,
+.tagcloud a:hover,
+.widget_tag_cloud a:hover,
+.tag-cloud-link:hover,
+.tag-list a:hover,
+a[rel="tag"]:hover,
+.entry-content p > a:not([class]):hover {
+    background: linear-gradient(135deg, 
+        rgba(59, 130, 246, 0.3) 0%, 
+        rgba(147, 51, 234, 0.25) 100%) !important;
+    transform: translateY(-2px) scale(1.05) !important;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.2) !important;
+    color: #1e40af !important;
+}
+
+/* Kategorie-spezifische Farben */
+.category-sucht,
+.tag-sucht,
+a[href*="sucht"],
+.tag-list a:nth-child(8n+2),
+.tagcloud a:nth-child(8n+2) {
+    background: linear-gradient(135deg, 
+        rgba(239, 68, 68, 0.2) 0%, 
+        rgba(220, 38, 127, 0.15) 100%) !important;
+    color: #dc2626 !important;
+}
+
+.category-hilfe,
+.tag-hilfe,
+a[href*="hilfe"],
+.tag-list a:nth-child(8n+3),
+.tagcloud a:nth-child(8n+3) {
+    background: linear-gradient(135deg, 
+        rgba(34, 197, 94, 0.2) 0%, 
+        rgba(16, 185, 129, 0.15) 100%) !important;
+    color: #059669 !important;
+}
+
+.category-drogen,
+.tag-drogen,
+a[href*="drogen"],
+.tag-list a:nth-child(8n+4),
+.tagcloud a:nth-child(8n+4) {
+    background: linear-gradient(135deg, 
+        rgba(168, 85, 247, 0.2) 0%, 
+        rgba(147, 51, 234, 0.15) 100%) !important;
+    color: #7c3aed !important;
+}
+
+.category-therapie,
+.tag-therapie,
+a[href*="therapie"],
+.tag-list a:nth-child(8n+6),
+.tagcloud a:nth-child(8n+6) {
+    background: linear-gradient(135deg, 
+        rgba(249, 115, 22, 0.2) 0%, 
+        rgba(234, 88, 12, 0.15) 100%) !important;
+    color: #ea580c !important;
+}
+
+/* Meta-Tags (Datum, Autor, etc.) */
+.entry-meta,
+.post-meta,
+.meta-tags {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    margin: 10px 0 !important;
+}
+
+.entry-meta a,
+.post-meta a,
+.meta-tags a {
+    background: linear-gradient(135deg, 
+        rgba(34, 197, 94, 0.2) 0%, 
+        rgba(16, 185, 129, 0.15) 100%) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    border-radius: 15px !important;
+    padding: 4px 10px !important;
+    color: #059669 !important;
+    text-decoration: none !important;
+    font-size: 11px !important;
+    font-weight: 500 !important;
+    transition: all 0.3s ease !important;
+}
+
+/*--------------------------------------------------------------
+5.0 Kategorieseiten & Archive
+--------------------------------------------------------------*/
+.archive-header {
+    text-align: center;
+    padding-bottom: 30px;
+    margin-bottom: 40px;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+
+.archive-title {
+    font-size: clamp(28px, 5vw, 42px);
+    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.posts-container, .archive-posts .posts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.post-item, .archive-post-item {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    border-radius: var(--radius);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease;
+}
+
+.post-item:hover, .archive-post-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+}
+
+.read-more-link {
+    display: inline-block; 
+    padding: 8px 16px; 
+    border-radius: 20px;
+    color: #fff !important; 
+    font-size: 14px; 
+    font-weight: 600;
+    text-decoration: none !important;
+    background: linear-gradient(135deg, var(--color-primary), #00bfff);
+    transition: all 0.3s ease;
+}
+
+.read-more-link:hover { 
+    transform: scale(1.05); 
+    box-shadow: 0 5px 15px rgba(0, 115, 170, 0.3); 
+}
+
+/*--------------------------------------------------------------
+6.0 Social Media Buttons
+--------------------------------------------------------------*/
+.neelixberlin-social-share { 
+    margin-top: 40px; 
+    padding: 25px; 
+    background: rgba(255, 255, 255, 0.7); 
+    border-radius: 16px; 
+    text-align: center; 
+}
+
+.neelixberlin-social-buttons { 
+    display: flex; 
+    flex-wrap: wrap; 
+    justify-content: center; 
+    gap: 15px; 
+}
+
+.neelixberlin-social-btn {
+    display: inline-flex; 
+    align-items: center; 
+    gap: 8px; 
+    padding: 10px 20px;
+    border-radius: 25px; 
+    color: #fff !important; 
+    font-size: 14px; 
+    font-weight: 600;
+    text-decoration: none !important; 
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); 
+    transition: all 0.3s ease;
+}
+
+.neelixberlin-social-btn:hover { 
+    transform: translateY(-3px) scale(1.05); 
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2); 
+    color: #fff !important; 
+}
+
+.neelixberlin-social-btn.facebook { background: linear-gradient(135deg, #1877F2, #3b5998); }
+.neelixberlin-social-btn.twitter { background: linear-gradient(135deg, #1DA1F2, #14171A); }
+.neelixberlin-social-btn.linkedin { background: linear-gradient(135deg, #0A66C2, #0077b5); }
+.neelixberlin-social-btn.whatsapp { background: linear-gradient(135deg, #25D366, #128C7E); }
+
+/*--------------------------------------------------------------
+7.0 Footer
+--------------------------------------------------------------*/
+.site-footer {
+    background: rgba(34, 34, 34, 0.8); 
+    backdrop-filter: blur(15px); 
+    color: #f1f1f1;
+    padding: 40px 0 20px; 
+    margin-top: 40px; 
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.site-info { 
+    border-top: 1px solid rgba(255, 255, 255, 0.1); 
+    padding-top: 20px; 
+    font-size: 14px; 
+    color: #ccc; 
+}
+
+
+/*--------------------------------------------------------------
+8.0 Mobile Layout Fixes
+--------------------------------------------------------------*/
+@media (max-width: 768px) {
+    .container, .header-container { 
+        padding: 0 15px; 
+    }
+    
+    .site-main { 
+        padding: 20px; 
+        margin: 0 15px; 
+    }
+    
+    #content { 
+        padding: 20px 0; 
+    }
+    
+    .posts-container, .archive-posts .posts-grid { 
+        grid-template-columns: 1fr; 
+        gap: 20px; 
+    }
+    
+    .neelixberlin-social-buttons { 
+        flex-direction: column; 
+        align-items: center; 
+    }
+}
+
+/* ===============================================
+   KOMPLETTES MOBILE MENU CSS - FUNKTIONAL & KLICKBAR
+   =============================================== */
+
+/* Menu Counter Fix */
+#primary-menu::after,
+.main-navigation #primary-menu::after,
+.main-menu::after,
+.nav-menu::after {
+    display: none !important;
+    content: none !important;
+    visibility: hidden !important;
+}
+
+/* ===============================================
+   MOBILE NAVIGATION SYSTEM
+   =============================================== */
+
+/* Desktop - Normaler Zustand */
+@media (min-width: 769px) {
+    .main-navigation {
+        display: block !important;
+    }
+    
+    .main-navigation .main-menu {
+        display: flex !important;
+        list-style: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        gap: 10px !important;
+    }
+    
+    .menu-toggle {
+        display: none !important;
+    }
+    
+    .mobile-menu-overlay {
+        display: none !important;
+    }
+}
+
+/* Mobile - Funktionales System */
+@media (max-width: 768px) {
+    
+    /* Header Layout */
+    .header-container {
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        position: relative !important;
+    }
+    
+    /* Site Branding zentrieren */
+    .site-branding {
+        order: 2 !important;
+        flex-grow: 1 !important;
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+    }
+    
+    /* Main Navigation */
+    .main-navigation {
+        order: 1 !important;
+        position: relative !important;
+    }
+    
+    /* Desktop Menu verstecken */
+    .main-navigation .main-menu {
+        display: none !important;
+    }
+    
+    /* HAMBURGER BUTTON - SICHTBAR & KLICKBAR */
+    .menu-toggle {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 50px !important;
+        height: 50px !important;
+        background: #3b82f6 !important;
+        border: 2px solid white !important;
+        border-radius: 10px !important;
+        cursor: pointer !important;
+        z-index: 1002 !important;
+        position: relative !important;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3) !important;
+        transition: all 0.3s ease !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        outline: none !important;
+    }
+    
+    .menu-toggle:hover,
+    .menu-toggle:focus {
+        background: #2563eb !important;
+        transform: scale(1.05) !important;
+    }
+    
+    /* Hamburger Icon */
+    .hamburger-icon {
+        display: block !important;
+        width: 25px !important;
+        height: 3px !important;
+        background: white !important;
+        position: relative !important;
+        transition: all 0.3s ease !important;
+        border-radius: 2px !important;
+    }
+    
+    .hamburger-icon::before,
+    .hamburger-icon::after {
+        content: '' !important;
+        position: absolute !important;
+        left: 0 !important;
+        width: 25px !important;
+        height: 3px !important;
+        background: white !important;
+        transition: all 0.3s ease !important;
+        border-radius: 2px !important;
+    }
+    
+    .hamburger-icon::before { 
+        top: -8px !important; 
+    }
+    
+    .hamburger-icon::after { 
+        top: 8px !important; 
+    }
+    
+    /* Hamburger Animation - Menu Open */
+    .main-navigation.toggled-on .hamburger-icon {
+        background: transparent !important;
+    }
+    
+    .main-navigation.toggled-on .hamburger-icon::before {
+        transform: rotate(45deg) !important;
+        top: 0 !important;
+    }
+    
+    .main-navigation.toggled-on .hamburger-icon::after {
+        transform: rotate(-45deg) !important;
+        top: 0 !important;
+    }
+    
+    /* MOBILE MENU PANEL - FUNKTIONAL */
+    #primary-menu {
+        position: fixed !important;
+        top: 0 !important;
+        left: -100% !important;
+        width: 320px !important;
+        max-width: 85vw !important;
+        height: 100vh !important;
+        background: rgba(255, 255, 255, 0.98) !important;
+        backdrop-filter: blur(20px) !important;
+        -webkit-backdrop-filter: blur(20px) !important;
+        z-index: 1001 !important;
+        transition: left 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+        box-shadow: 5px 0 25px rgba(0, 0, 0, 0.3) !important;
+        border-right: 3px solid #3b82f6 !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        display: flex !important;
+        flex-direction: column !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        list-style: none !important;
+    }
+    
+    /* Menu Panel Open State */
+    .main-navigation.toggled-on #primary-menu {
+        left: 0 !important;
+    }
+    
+    /* Menu Header */
+    #primary-menu::before {
+        content: 'NeelixberliN Navigation' !important;
+        display: block !important;
+        height: 80px !important;
+        background: linear-gradient(135deg, #3b82f6, #8b5cf6) !important;
+        color: white !important;
+        font-weight: 700 !important;
+        font-size: 18px !important;
+        text-align: center !important;
+        line-height: 80px !important;
+        flex-shrink: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    
+    /* Menu Items - KLICKBAR */
+    #primary-menu li {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        list-style: none !important;
+        display: block !important;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.1) !important;
+    }
+    
+    #primary-menu a {
+        display: block !important;
+        width: 100% !important;
+        padding: 20px 25px !important;
+        color: #333 !important;
+        text-decoration: none !important;
+        font-weight: 600 !important;
+        font-size: 16px !important;
+        transition: all 0.3s ease !important;
+        background: transparent !important;
+        border: none !important;
+        border-radius: 0 !important;
+        margin: 0 !important;
+        min-height: 60px !important;
+        box-sizing: border-box !important;
+        position: relative !important;
+        z-index: 1003 !important;
+        cursor: pointer !important;
+        touch-action: manipulation !important;
+        -webkit-tap-highlight-color: rgba(0,0,0,0.1) !important;
+        line-height: 1.4 !important;
+        display: flex !important;
+        align-items: center !important;
+    }
+    
+    #primary-menu a:hover,
+    #primary-menu a:focus,
+    #primary-menu a:active {
+        background: #3b82f6 !important;
+        color: white !important;
+        padding-left: 35px !important;
+        transform: none !important;
+    }
+    
+    #primary-menu a:visited {
+        color: #333 !important;
+    }
+    
+    /* Current Menu Item */
+    #primary-menu .current-menu-item > a,
+    #primary-menu .current_page_item > a {
+        background: rgba(59, 130, 246, 0.1) !important;
+        color: #3b82f6 !important;
+        border-left: 4px solid #3b82f6 !important;
+        font-weight: 700 !important;
+    }
+    
+    /* Mobile Menu Overlay */
+    .mobile-menu-overlay {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        background: rgba(0, 0, 0, 0.7) !important;
+        z-index: 1000 !important;
+        opacity: 0 !important;
+        visibility: hidden !important;
+        transition: all 0.3s ease !important;
+        display: block !important;
+    }
+    
+    .mobile-menu-overlay.is-active {
+        opacity: 1 !important;
+        visibility: visible !important;
+    }
+    
+    /* Body Lock when menu open */
+    body.mobile-menu-open {
+        overflow: hidden !important;
+        position: fixed !important;
+        width: 100% !important;
+        height: 100% !important;
+    }
+    
+    /* Menu sichtbar machen wenn geöffnet */
+    .main-navigation.toggled-on #primary-menu {
+        display: flex !important;
+        left: 0 !important;
+    }
+    
+    /* Submenu Support (falls vorhanden) */
+    #primary-menu .sub-menu {
+        position: static !important;
+        box-shadow: none !important;
+        display: block !important;
+        background: rgba(0,0,0,0.05) !important;
+        padding-left: 20px !important;
+    }
+    
+    #primary-menu .sub-menu li {
+        border-bottom: none !important;
+    }
+    
+    #primary-menu .sub-menu a {
+        padding: 15px 25px !important;
+        font-size: 14px !important;
+        border-left: 2px solid #e2e8f0 !important;
+    }
+}
+
+/* Screen Reader Text */
+.screen-reader-text {
+    border: 0 !important;
+    clip: rect(1px, 1px, 1px, 1px) !important;
+    clip-path: inset(50%) !important;
+    height: 1px !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    padding: 0 !important;
+    position: absolute !important;
+    width: 1px !important;
+    word-wrap: normal !important;
+}
+
+/* Touch Improvements */
+@media (max-width: 768px) {
+    * {
+        -webkit-tap-highlight-color: transparent !important;
+    }
+    
+    #primary-menu a {
+        -webkit-tap-highlight-color: rgba(59, 130, 246, 0.2) !important;
+    }
+}
+/* Füge dieses CSS am Ende deiner style.css hinzu */
+
+/* MENU COUNTER ENTFERNEN */
+.main-navigation #primary-menu::after,
+.auto-emergency-menu .main-navigation #primary-menu::after {
+    display: none !important;
+    content: none !important;
+}
+
+/* Menu Counter für alle Zustände verstecken */
+#primary-menu::after,
+.main-menu::after {
+    display: none !important;
+}
+
+/* Counter Reset entfernen */
+.main-navigation #primary-menu,
+.auto-emergency-menu .main-navigation #primary-menu {
+    counter-reset: none !important;
+}
+
+.main-navigation #primary-menu li,
+.auto-emergency-menu .main-navigation #primary-menu li {
+    counter-increment: none !important;
+}
+/* ===============================================
+   MOBILE MENU CSS FIX - AM ENDE VON STYLE.CSS EINFÜGEN
+   =============================================== */
+
+/* Menu Counter entfernen */
+#primary-menu::after,
+.main-navigation #primary-menu::after {
+    display: none !important;
+    content: none !important;
+}
+
+/* Mobile Menu CSS - FUNKTIONIERT GARANTIERT */
+@media (max-width: 768px) {
+    
+    /* HAMBURGER BUTTON - SICHTBAR */
+    .menu-toggle {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        position: fixed !important;
+        top: 20px !important;
+        left: 20px !important;
+        z-index: 999999 !important;
+        width: 55px !important;
+        height: 55px !important;
+        background: rgba(79, 172, 254, 0.2) !important;
+        backdrop-filter: blur(20px) !important;
+        -webkit-backdrop-filter: blur(20px) !important;
+        border: 1px solid rgba(255, 255, 255, 0.3) !important;
+        border-radius: 16px !important;
+        cursor: pointer !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        outline: none !important;
+        box-shadow: 0 8px 32px rgba(79, 172, 254, 0.2) !important;
+        transition: all 0.3s ease !important;
+    }
+    
+    .menu-toggle:hover {
+        background: rgba(79, 172, 254, 0.3) !important;
+        transform: scale(1.05) !important;
+    }
+    
+    /* HAMBURGER ICON */
+    .hamburger-icon {
+        display: block !important;
+        width: 22px !important;
+        height: 2px !important;
+        background: white !important;
+        position: relative !important;
+        margin: 0 auto !important;
+        border-radius: 2px !important;
+        transition: all 0.3s ease !important;
+    }
+    
+    .hamburger-icon::before,
+    .hamburger-icon::after {
+        content: '' !important;
+        position: absolute !important;
+        left: 0 !important;
+        width: 22px !important;
+        height: 2px !important;
+        background: white !important;
+        border-radius: 2px !important;
+        transition: all 0.3s ease !important;
+    }
+    
+    .hamburger-icon::before { top: -7px !important; }
+    .hamburger-icon::after { top: 7px !important; }
+    
+    /* MOBILE MENU PANEL - FUNKTIONIERT */
+    #primary-menu {
+        position: fixed !important;
+        top: 0 !important;
+        left: -350px !important;
+        width: 320px !important;
+        max-width: 85vw !important;
+        height: 100vh !important;
+        background: linear-gradient(145deg, 
+            rgba(79, 172, 254, 0.1) 0%,
+            rgba(0, 242, 254, 0.08) 25%,
+            rgba(255, 107, 107, 0.06) 50%,
+            rgba(254, 202, 87, 0.08) 75%,
+            rgba(72, 219, 251, 0.1) 100%) !important;
+        backdrop-filter: blur(25px) !important;
+        -webkit-backdrop-filter: blur(25px) !important;
+        border-right: 2px solid rgba(79, 172, 254, 0.3) !important;
+        z-index: 999995 !important;
+        transition: left 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+        display: flex !important;
+        flex-direction: column !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        list-style: none !important;
+        overflow-y: auto !important;
+        box-shadow: 5px 0 50px rgba(0, 0, 0, 0.2) !important;
+    }
+    
+    /* MENU HEADER */
+    #primary-menu::before {
+        content: '✨ NeelixberliN Navigation' !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        height: 80px !important;
+        background: linear-gradient(135deg, 
+            rgba(79, 172, 254, 0.9) 0%, 
+            rgba(0, 242, 254, 0.8) 25%,
+            rgba(255, 107, 107, 0.7) 50%,
+            rgba(254, 202, 87, 0.8) 75%,
+            rgba(72, 219, 251, 0.9) 100%) !important;
+        color: white !important;
+        font-weight: 700 !important;
+        font-size: 16px !important;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3) !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2) !important;
+        flex-shrink: 0 !important;
+    }
+    
+    /* MENU ITEMS */
+    #primary-menu li {
+        width: 100% !important;
+        margin: 0 !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+        list-style: none !important;
+    }
+    
+    #primary-menu a {
+        display: flex !important;
+        align-items: center !important;
+        width: 100% !important;
+        padding: 18px 25px !important;
+        color: rgba(45, 55, 72, 0.9) !important;
+        text-decoration: none !important;
+        font-size: 15px !important;
+        font-weight: 600 !important;
+        background: transparent !important;
+        min-height: 60px !important;
+        box-sizing: border-box !important;
+        transition: all 0.3s ease !important;
+        text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8) !important;
+        position: relative !important;
+        cursor: pointer !important;
+        touch-action: manipulation !important;
+        border: none !important;
+        border-radius: 0 !important;
+        transform: none !important;
+    }
+    
+    #primary-menu a:hover,
+    #primary-menu a:focus,
+    #primary-menu a:active {
+        background: rgba(79, 172, 254, 0.2) !important;
+        color: rgba(45, 55, 72, 1) !important;
+        padding-left: 35px !important;
+        transform: translateX(5px) !important;
+    }
+    
+    /* Current Menu Item */
+    #primary-menu .current-menu-item > a,
+    #primary-menu .current_page_item > a {
+        background: rgba(79, 172, 254, 0.25) !important;
+        color: rgba(45, 55, 72, 1) !important;
+        border-left: 3px solid rgba(79, 172, 254, 0.8) !important;
+        font-weight: 700 !important;
+    }
+    
+    /* MENU GEÖFFNET - SICHTBAR */
+    #primary-menu.menu-open {
+        left: 0 !important;
+    }
+    
+    /* OVERLAY */
+    .mobile-menu-overlay {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        background: rgba(0, 0, 0, 0.5) !important;
+        backdrop-filter: blur(5px) !important;
+        z-index: 999990 !important;
+        opacity: 0 !important;
+        visibility: hidden !important;
+        transition: all 0.3s ease !important;
+    }
+    
+    .mobile-menu-overlay.active {
+        opacity: 1 !important;
+        visibility: visible !important;
+    }
+    
+    /* BODY LOCK */
+    body.menu-locked {
+        overflow: hidden !important;
+        position: fixed !important;
+        width: 100% !important;
+    }
+    
+    /* HAMBURGER ANIMATION */
+    .menu-toggle.active {
+        background: rgba(255, 107, 107, 0.3) !important;
+        transform: scale(1.05) rotate(180deg) !important;
+    }
+    
+    .menu-toggle.active .hamburger-icon {
+        background: transparent !important;
+    }
+    
+    .menu-toggle.active .hamburger-icon::before {
+        transform: rotate(45deg) !important;
+        top: 0 !important;
+    }
+    
+    .menu-toggle.active .hamburger-icon::after {
+        transform: rotate(-45deg) !important;
+        top: 0 !important;
+    }
+    
+    /* Desktop Menu verstecken */
+    .main-navigation .main-menu {
+        display: none !important;
+    }
+}
+/* STÄRKSTES CSS - ÜBERSCHREIBT ALLES */
+
+/* Menu Counter entfernen */
+#primary-menu::after,
+.main-navigation #primary-menu::after,
+.main-menu::after {
+    display: none !important;
+    content: none !important;
+}
+
+@media (max-width: 768px) {
+    
+    /* WEISSEN HINTERGRUND ÜBERSCHREIBEN */
+    body #primary-menu,
+    .main-navigation #primary-menu,
+    #site-navigation #primary-menu,
+    nav #primary-menu {
+        background: linear-gradient(145deg, 
+            rgba(79, 172, 254, 0.1) 0%,
+            rgba(0, 242, 254, 0.08) 25%,
+            rgba(255, 107, 107, 0.06) 50%,
+            rgba(254, 202, 87, 0.08) 75%,
+            rgba(72, 219, 251, 0.1) 100%) !important;
+        backdrop-filter: blur(25px) !important;
+        -webkit-backdrop-filter: blur(25px) !important;
+        border: 1px solid rgba(255, 255, 255, 0.2) !important;
+        box-shadow: 5px 0 30px rgba(0, 0, 0, 0.15) !important;
+    }
+    
+    /* Menu Header mit Gradient */
+    body #primary-menu::before,
+    .main-navigation #primary-menu::before,
+    #site-navigation #primary-menu::before {
+        background: linear-gradient(135deg, 
+            rgba(79, 172, 254, 0.9) 0%, 
+            rgba(0, 242, 254, 0.8) 25%,
+            rgba(255, 107, 107, 0.7) 50%,
+            rgba(254, 202, 87, 0.8) 75%,
+            rgba(72, 219, 251, 0.9) 100%) !important;
+        color: white !important;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3) !important;
+    }
+    
+    /* Overlay Glassmorphism */
+    body .mobile-menu-overlay,
+    .mobile-menu-overlay {
+        background: linear-gradient(145deg, 
+            rgba(79, 172, 254, 0.15) 0%,
+            rgba(0, 242, 254, 0.12) 25%,
+            rgba(255, 107, 107, 0.08) 50%,
+            rgba(254, 202, 87, 0.12) 75%,
+            rgba(72, 219, 251, 0.15) 100%) !important;
+        backdrop-filter: blur(10px) !important;
+        -webkit-backdrop-filter: blur(10px) !important;
+    }
+    
+    /* Menu Links Text-Schatten für bessere Lesbarkeit */
+    #primary-menu a {
+        text-shadow: 0 1px 3px rgba(255, 255, 255, 0.8) !important;
+        color: rgba(45, 55, 72, 0.9) !important;
+    }
+}
